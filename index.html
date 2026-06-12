@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dantewada Taxi Booking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero-band">
+        <nav class="topbar" aria-label="Primary navigation">
+          <a class="brand" href="#booking">
+            <span class="brand-mark">DT</span>
+            <span>Dantewada Taxi</span>
+          </a>
+          <div class="nav-actions">
+            <a href="#routes">Routes</a>
+            <a href="#drivers">Drivers</a>
+            <a class="call-link" href="tel:+917000000000">Call now</a>
+          </div>
+        </nav>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Local rides, station pickup, temple darshan</p>
+            <h1>Dantewada ke liye fast, clean aur trusted taxi booking.</h1>
+            <p class="hero-text">
+              Bus Stand se Kirandul, Geedam, Bacheli, Danteshwari Mandir ya outstation trip tak,
+              fare estimate ke saath ride book karo.
+            </p>
+            <div class="hero-actions">
+              <a class="primary-btn" href="#booking">Book taxi</a>
+              <a class="secondary-btn" href="#recent">View bookings</a>
+            </div>
+          </div>
+
+          <div class="route-visual" aria-label="Dantewada taxi route preview">
+            <div class="sun"></div>
+            <div class="road-line"></div>
+            <div class="taxi-card">
+              <span class="taxi-icon">TAXI</span>
+              <strong>Live pickup</strong>
+              <small>Dantewada Bus Stand</small>
+            </div>
+            <div class="pin pin-one">Mandir</div>
+            <div class="pin pin-two">Geedam</div>
+            <div class="pin pin-three">Bacheli</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="booking-layout" id="booking">
+        <form class="booking-panel" id="bookingForm">
+          <div class="section-heading">
+            <p class="eyebrow">Smart booking</p>
+            <h2>Ride details</h2>
+          </div>
+
+          <div class="form-grid">
+            <label>
+              Name
+              <input name="name" placeholder="Aapka naam" required />
+            </label>
+            <label>
+              Mobile number
+              <input name="phone" type="tel" placeholder="10 digit number" pattern="[0-9]{10}" required />
+            </label>
+            <label>
+              Pickup
+              <select name="pickup" id="pickup" required></select>
+            </label>
+            <label>
+              Drop
+              <select name="drop" id="drop" required></select>
+            </label>
+            <label>
+              Date
+              <input name="date" id="rideDate" type="date" required />
+            </label>
+            <label>
+              Time
+              <input name="time" type="time" required />
+            </label>
+          </div>
+
+          <div class="ride-types" id="rideTypes" aria-label="Choose ride type"></div>
+
+          <div class="passenger-row">
+            <label>
+              Passengers
+              <input name="passengers" id="passengers" type="number" min="1" max="7" value="1" />
+            </label>
+            <div class="estimate-box">
+              <span>Estimated fare</span>
+              <strong id="fareText">Rs 0</strong>
+              <small id="etaText">Select route</small>
+            </div>
+          </div>
+
+          <button class="submit-btn" type="submit">Confirm booking</button>
+          <p class="form-message" id="formMessage" role="status"></p>
+        </form>
+
+        <aside class="summary-panel">
+          <div class="status-card">
+            <span class="status-dot"></span>
+            <div>
+              <strong>24x7 local support</strong>
+              <p>Station pickup, market drop, family trips and emergency rides.</p>
+            </div>
+          </div>
+          <div class="fare-breakdown">
+            <h3>Driver notification kaise jayega</h3>
+            <ul>
+              <li>Driver ka real mobile number add karo</li>
+              <li>Booking ke baad WhatsApp message ready hota hai</li>
+              <li>Production mein WhatsApp Cloud API ya SMS gateway lagta hai</li>
+              <li>Admin dashboard se driver assign kar sakte ho</li>
+            </ul>
+          </div>
+        </aside>
+      </section>
+
+      <section class="routes-band" id="routes">
+        <div class="section-heading">
+          <p class="eyebrow">Popular local trips</p>
+          <h2>Quick route ideas</h2>
+        </div>
+        <div class="route-list" id="routeList"></div>
+      </section>
+
+      <section class="drivers-band" id="drivers">
+        <div class="section-heading">
+          <p class="eyebrow">Verified fleet</p>
+          <h2>Driver directory</h2>
+        </div>
+        <div class="driver-grid" id="driverGrid"></div>
+      </section>
+
+      <section class="recent-band" id="recent">
+        <div class="section-heading">
+          <p class="eyebrow">Dashboard</p>
+          <h2>Recent bookings</h2>
+        </div>
+        <div class="recent-list" id="recentBookings"></div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
